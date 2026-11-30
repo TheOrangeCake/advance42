@@ -1,8 +1,10 @@
 .DEFAULT_GOAL := all
 
-NAME = ping
+NAME = ft_ping
 DIR = src/
-SOURCE = $(DIR)main.c \
+SOURCE = $(DIR)main.c		\
+		 $(DIR)arg.c		\
+		 $(DIR)printer.c
 
 OBJ_DIR = obj
 OBJECTS = $(patsubst $(DIR)%.c,$(OBJ_DIR)/%.o,$(SOURCE))
