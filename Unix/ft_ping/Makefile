@@ -4,6 +4,7 @@ NAME = ft_ping
 DIR = src/
 SOURCE = $(DIR)main.c		\
 		 $(DIR)arg.c		\
+		 $(DIR)addr.c		\
 		 $(DIR)printer.c
 
 OBJ_DIR = obj
