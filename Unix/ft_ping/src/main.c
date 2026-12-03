@@ -6,7 +6,7 @@
 /*   By: hoannguy <hoannguy@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:25:21 by hoannguy          #+#    #+#             */
-/*   Updated: 2026/12/03 07:28:42 by hoannguy         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:23:49 by hoannguy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,18 +20,23 @@ static void init_config(t_config *config) {
     config->ip[0] = '\0';
     config->fd = -1;
     config->pid = htons(getpid() & 0xFFFF);
+    config->payload_size = PAYLOAD_SIZE;
 }
 
 int main(int ac, char** av) {
     t_config    config;
     t_packet    *packet;
     int         sequence;
+    int         status;
 
     init_config(&config);
 
-    if (parse_arg(ac, av, &config)) {
+    if ((status = parse_arg(ac, av, &config))) {
         if (config.flag_help) {
             return 0;
+        }
+        if (status == EXIT_FAILURE) {
+            return EXIT_FAILURE;
         }
         return EXIT_USAGE;
     }

@@ -6,11 +6,31 @@
 /*   By: hoannguy <hoannguy@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 01:13:38 by hoannguy          #+#    #+#             */
-/*   Updated: 2026/12/01 13:25:36 by hoannguy         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:46:55 by hoannguy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_ping.h"
+
+static int parse_size(char *arg, size_t *size, struct argp_state *state) {
+    char    *end;
+    long    value;
+
+    errno = 0;
+    value = strtol(arg, &end, 10);
+    if (*end != '\0') {
+        argp_failure(state, EXIT_FAILURE, 0,
+                     "invalid value (`%s' near `%s')", arg, end);
+        return 1;
+    }
+    if (errno == ERANGE || value < 0 || value > PAYLOAD_MAX) {
+        argp_failure(state, EXIT_FAILURE, 0,
+                     "option value too big: %s", arg);
+        return 1;
+    }
+    *size = (size_t)value;
+    return 0;
+}
 
 static error_t parse_opt(int key, char *arg, struct argp_state *state) {
     t_config    *config;
@@ -19,6 +39,12 @@ static error_t parse_opt(int key, char *arg, struct argp_state *state) {
     switch(key){
         case 'v':
             config->flag_verbose = true;
+            break;
+        
+        case 's':
+            if (parse_size(arg, &config->payload_size, state)) {
+                return EXIT_FAILURE;
+            }
             break;
 
         case '?':
@@ -57,6 +83,7 @@ int parse_arg(int ac, char **av, t_config *config) {
     struct argp_option options[] = {
         {0, 0, 0, 0, "Options valid for all request types:\n", 0},
         {"verbose", 'v', 0, 0, "verbose output", 0},
+        {"size", 's', "NUMBER", 0, "send NUMBER data octets", 0},
         {"help", '?', 0, 0, "give this help list", -1},
         {"usage", KEY_USAGE, 0, 0, "give a short usage message", -1},
         { 0 }

@@ -6,7 +6,7 @@
 /*   By: hoannguy <hoannguy@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:25:32 by hoannguy          #+#    #+#             */
-/*   Updated: 2026/12/03 07:19:22 by hoannguy         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:48:49 by hoannguy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@
 #define ICMP_TYPE 8
 #define ICMP_SUBCODE 0
 #define PAYLOAD_SIZE 56
+#define PAYLOAD_MAX 65399
 #define PAYLOAD_FILL 42
 
 typedef struct s_config {
@@ -44,6 +45,7 @@ typedef struct s_config {
     char                ip[INET_ADDRSTRLEN];
     int                 fd;
     u_int16_t           pid;
+    size_t              payload_size;
 } t_config;
 
 typedef struct s_packet {
@@ -52,16 +54,17 @@ typedef struct s_packet {
     u_int16_t   checksum;
     u_int16_t   id;
     u_int16_t   sequence;
-    char        payload[PAYLOAD_SIZE];
+    char        payload[];
 } t_packet;
 
-int     parse_arg(int ac, char **av, t_config *config);
-void    init_addrinfo(t_config *config);
-void    init_socket(t_config *config);
+int         parse_arg(int ac, char **av, t_config *config);
+void        init_addrinfo(t_config *config);
+void        init_socket(t_config *config);
 
-t_packet *build_packet(t_config *config, int sequence);
+t_packet    *build_packet(t_config *config, int sequence);
+u_int16_t   build_checksum(void *packet, size_t len);
 
-void    print_error_exit(t_config *config, char *message, int code);
-void    cleanup(t_config *config);
+void        print_error_exit(t_config *config, char *message, int code);
+void        cleanup(t_config *config);
 
 #endif

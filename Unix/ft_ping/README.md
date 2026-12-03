@@ -24,4 +24,6 @@
 ```
 
 ## Resources
+- [About Ping](https://en.wikipedia.org/wiki/Ping_(networking_utility))
 - [ICMP type](https://www.iana.org/assignments/icmp-parameters)
+- [Checksum](https://www.rfc-editor.org/info/rfc1071/)
