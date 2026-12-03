@@ -14,3 +14,14 @@
     - Save and compute stats
     - Print the ping
 - Interupt SIG received -> print stats
+
+## ICMP Anatomy
+
+```
+[icmp header                           ]-[payload]
+[type]-[code]-[checksum]-[id]-[sequence]-[payload]
+[1b  ]-[1b  ]-[2 bytes ]-[2b]-[2 bytes ]-[n bytes]
+```
+
+## Resources
+- [ICMP type](https://www.iana.org/assignments/icmp-parameters)

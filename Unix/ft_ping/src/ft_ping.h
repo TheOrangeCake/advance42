@@ -6,7 +6,7 @@
 /*   By: hoannguy <hoannguy@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:25:32 by hoannguy          #+#    #+#             */
-/*   Updated: 2026/12/03 04:43:25 by hoannguy         ###   ########.fr       */
+/*   Updated: 2026/12/03 07:19:22 by hoannguy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,11 @@
 #define TIMEOUT_S 2
 #define TIMEOUT_US 0
 
+#define ICMP_TYPE 8
+#define ICMP_SUBCODE 0
+#define PAYLOAD_SIZE 56
+#define PAYLOAD_FILL 42
+
 typedef struct s_config {
     char                *destination;
     bool                flag_verbose;
@@ -38,11 +43,23 @@ typedef struct s_config {
     struct sockaddr_in  addr;
     char                ip[INET_ADDRSTRLEN];
     int                 fd;
+    u_int16_t           pid;
 } t_config;
+
+typedef struct s_packet {
+    u_int8_t    type;
+    u_int8_t    code;
+    u_int16_t   checksum;
+    u_int16_t   id;
+    u_int16_t   sequence;
+    char        payload[PAYLOAD_SIZE];
+} t_packet;
 
 int     parse_arg(int ac, char **av, t_config *config);
 void    init_addrinfo(t_config *config);
 void    init_socket(t_config *config);
+
+t_packet *build_packet(t_config *config, int sequence);
 
 void    print_error_exit(t_config *config, char *message, int code);
 void    cleanup(t_config *config);

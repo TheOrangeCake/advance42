@@ -5,6 +5,7 @@ DIR = src/
 SOURCE = $(DIR)main.c		\
 		 $(DIR)arg.c		\
 		 $(DIR)network.c	\
+		 $(DIR)packet.c		\
 		 $(DIR)printer.c	\
 		 $(DIR)utils.c
 
