@@ -4,8 +4,9 @@ NAME = ft_ping
 DIR = src/
 SOURCE = $(DIR)main.c		\
 		 $(DIR)arg.c		\
-		 $(DIR)addr.c		\
-		 $(DIR)printer.c
+		 $(DIR)network.c	\
+		 $(DIR)printer.c	\
+		 $(DIR)utils.c
 
 OBJ_DIR = obj
 OBJECTS = $(patsubst $(DIR)%.c,$(OBJ_DIR)/%.o,$(SOURCE))
