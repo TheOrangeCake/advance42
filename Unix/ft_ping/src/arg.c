@@ -6,7 +6,7 @@
 /*   By: hoannguy <hoannguy@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 01:13:38 by hoannguy          #+#    #+#             */
-/*   Updated: 2026/12/03 15:46:55 by hoannguy         ###   ########.fr       */
+/*   Updated: 2026/12/03 15:52:22 by hoannguy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,6 +83,7 @@ int parse_arg(int ac, char **av, t_config *config) {
     struct argp_option options[] = {
         {0, 0, 0, 0, "Options valid for all request types:\n", 0},
         {"verbose", 'v', 0, 0, "verbose output", 0},
+        {0, 0, 0, 0, "Options valid for --echo requests:\n", 0},
         {"size", 's', "NUMBER", 0, "send NUMBER data octets", 0},
         {"help", '?', 0, 0, "give this help list", -1},
         {"usage", KEY_USAGE, 0, 0, "give a short usage message", -1},
