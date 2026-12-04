@@ -1,14 +1,14 @@
 # ft_ping
 
 ## Pseudo code
-- Parse arg -> flags, value and ipv4 -> store in a config struct
-- Resolve DNS to IP with getaddrinfo()-> parse IP valid
-- Open RAW socket
+- (OK) Parse arg -> flags, value and ipv4 -> store in a config struct
+- (OK) Resolve DNS to IP with getaddrinfo()-> parse IP valid
+- (OK) Open RAW socket
 - Set up interval with SIGALRM and alarm()
 - Set up Ctrl C SIG
 - Loop
-    - Craft ICMP packet
-    - Send with sendto()
+    - (OK) Craft ICMP packet
+    - (OK) Send with sendto()
     - Receive reply with recvfrom()
     - Extract the reply for stats
     - Save and compute stats
@@ -25,5 +25,6 @@
 
 ## Resources
 - [About Ping](https://en.wikipedia.org/wiki/Ping_(networking_utility))
+- [inetutils ping](https://manpages.debian.org/stretch/inetutils-ping/ping.1.en.html)
 - [ICMP type](https://www.iana.org/assignments/icmp-parameters)
 - [Checksum](https://www.rfc-editor.org/info/rfc1071/)

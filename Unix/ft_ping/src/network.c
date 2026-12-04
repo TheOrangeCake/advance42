@@ -48,3 +48,29 @@ void init_socket(t_config *config) {
         print_error_exit(config, strerror(errno), 1);
     }
 }
+
+void send_package(t_config *config, t_packet *packet) {
+    size_t      packet_size;
+    ssize_t     sent;
+
+    packet_size = sizeof(t_packet) + config->payload_size;
+    sent = sendto(
+        config->fd,
+        packet,
+        packet_size,
+        0,
+        (struct sockaddr *)&config->addr,
+        sizeof(config->addr)
+    );
+
+    if (sent < 0) {
+        fprintf(stderr, "ft_ping: sending packet: %s\n", strerror(errno));
+        free(packet);
+        cleanup(config);
+        exit(EXIT_FAILURE);
+    }
+    if ((size_t)sent != packet_size) {
+        fprintf(stderr, "ft_ping: wrote %s %zu chars, ret=%zd\n",
+                config->destination, packet_size, sent);
+    }
+}

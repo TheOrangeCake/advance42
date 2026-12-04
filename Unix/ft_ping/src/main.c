@@ -6,7 +6,7 @@
 /*   By: hoannguy <hoannguy@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:25:21 by hoannguy          #+#    #+#             */
-/*   Updated: 2026/12/03 15:51:45 by hoannguy         ###   ########.fr       */
+/*   Updated: 2026/12/04 04:39:00 by hoannguy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,8 +47,7 @@ int main(int ac, char** av) {
     sequence = 0;
     while (true) {
         packet = build_packet(&config, sequence);
-
-        // Send packet
+        send_package(&config, packet);
         free(packet);
         sleep(1);
         // Receive packet

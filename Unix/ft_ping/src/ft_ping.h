@@ -60,6 +60,7 @@ typedef struct s_packet {
 int         parse_arg(int ac, char **av, t_config *config);
 void        init_addrinfo(t_config *config);
 void        init_socket(t_config *config);
+void        send_package(t_config *config, t_packet *packet);
 
 t_packet    *build_packet(t_config *config, int sequence);
 u_int16_t   build_checksum(void *packet, size_t len);
