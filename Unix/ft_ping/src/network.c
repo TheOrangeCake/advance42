@@ -6,7 +6,7 @@
 /*   By: hoannguy <hoannguy@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 16:56:07 by hoannguy          #+#    #+#             */
-/*   Updated: 2026/12/03 07:20:00 by hoannguy         ###   ########.fr       */
+/*   Updated: 2026/12/04 18:02:15 by hoannguy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ void send_package(t_config *config, t_packet *packet) {
         packet,
         packet_size,
         0,
-        (struct sockaddr *)&config->addr,
+        (struct sockaddr*)&config->addr,
         sizeof(config->addr)
     );
 
@@ -73,4 +73,34 @@ void send_package(t_config *config, t_packet *packet) {
         fprintf(stderr, "ft_ping: wrote %s %zu chars, ret=%zd\n",
                 config->destination, packet_size, sent);
     }
+}
+
+int receive_package(t_config *config) {
+    ssize_t             received;
+    u_int8_t            buffer[IP_MAXPACKET];
+    struct sockaddr_in  src_addr;
+    socklen_t           addr_len;
+    struct timeval      current;
+    struct timeval      old;
+
+    addr_len = sizeof(src_addr);
+
+    received = recvfrom(
+        config->fd,
+        buffer,
+        sizeof(buffer),
+        0,
+        (struct sockaddr*)&src_addr,
+        &addr_len
+    );
+    if (received < 0) {
+        if (errno == EAGAIN || errno == EWOULDBLOCK || errno == EINTR) {
+            return RECV_NO_REPLY;
+        }
+        fprintf(stderr, "ft_ping: receive packet: %s\n", strerror(errno));
+        return RECV_ERROR;
+    }
+    
+    gettimeofday(&current, NULL);
+    
 }

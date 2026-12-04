@@ -6,7 +6,7 @@
 /*   By: hoannguy <hoannguy@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:25:32 by hoannguy          #+#    #+#             */
-/*   Updated: 2026/12/03 15:48:49 by hoannguy         ###   ########.fr       */
+/*   Updated: 2026/12/04 17:52:03 by hoannguy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@
 #include <sys/socket.h>
 #include <netdb.h>
 #include <netinet/in.h>
+#include <netinet/ip.h>
 #include <arpa/inet.h>
 #include <sys/time.h>
 #include <unistd.h>
@@ -36,6 +37,10 @@
 #define PAYLOAD_SIZE 56
 #define PAYLOAD_MAX 65399
 #define PAYLOAD_FILL 42
+
+#define RECV_OK 0
+#define RECV_NO_REPLY 1
+#define RECV_ERROR (-1)
 
 typedef struct s_config {
     char                *destination;
@@ -56,6 +61,10 @@ typedef struct s_packet {
     u_int16_t   sequence;
     char        payload[];
 } t_packet;
+
+typedef struct s_iphdr {
+    
+} t_iphdr;
 
 int         parse_arg(int ac, char **av, t_config *config);
 void        init_addrinfo(t_config *config);
