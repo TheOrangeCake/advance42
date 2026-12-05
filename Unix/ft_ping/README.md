@@ -9,11 +9,12 @@
 - Loop
     - (OK) Craft ICMP packet
     - (OK) Send with sendto()
-    - Receive reply with recvfrom()
-    - Extract the reply for stats
-    - Save and compute stats
-    - Print the ping
-- Interupt SIG received -> print stats
+    - (OK) Receive reply with recvfrom()
+    - (OK) Extract the reply for stats
+    - (OK) Save and compute stats
+    - (OK) Print the ping
+    - Update tally
+- Interupt SIG received -> print tally
 
 ## ICMP Anatomy
 

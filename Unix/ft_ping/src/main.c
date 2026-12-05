@@ -6,7 +6,7 @@
 /*   By: hoannguy <hoannguy@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:25:21 by hoannguy          #+#    #+#             */
-/*   Updated: 2026/12/04 04:39:00 by hoannguy         ###   ########.fr       */
+/*   Updated: 2026/12/05 18:15:16 by hoannguy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,9 @@ static void init_config(t_config *config) {
 int main(int ac, char** av) {
     t_config    config;
     t_packet    *packet;
-    int         sequence;
+    // t_tally     tally;
+    t_stats     stats;
+    size_t      sequence;
     int         status;
 
     init_config(&config);
@@ -44,19 +46,24 @@ int main(int ac, char** av) {
     init_addrinfo(&config);
     init_socket(&config);
 
+    print_start(&config);
     sequence = 0;
     while (true) {
         packet = build_packet(&config, sequence);
         send_package(&config, packet);
         free(packet);
+        if (receive_package(&config, &stats) != RECV_OK) {
+            sequence++;
+            continue;
+        }
         sleep(1);
-        // Receive packet
-        // Validate and collect stats
-
+        
+        print_stats(&stats);
+        // update tally
         sequence++;
     }
 
-    // Print stats
+    // Print tally
     cleanup(&config);
     return 0;
 }

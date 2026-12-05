@@ -6,7 +6,7 @@
 /*   By: hoannguy <hoannguy@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 04:45:15 by hoannguy          #+#    #+#             */
-/*   Updated: 2026/12/03 15:46:52 by hoannguy         ###   ########.fr       */
+/*   Updated: 2026/12/05 16:42:31 by hoannguy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ u_int16_t build_checksum(void *packet, size_t len) {
     return (u_int16_t)~sum;
 }
 
-t_packet *build_packet(t_config *config, int sequence) {
+t_packet *build_packet(t_config *config, size_t sequence) {
     t_packet        *packet;
     struct timeval  current;
     size_t          total_size;

@@ -6,7 +6,7 @@
 /*   By: hoannguy <hoannguy@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 16:56:07 by hoannguy          #+#    #+#             */
-/*   Updated: 2026/12/04 18:02:15 by hoannguy         ###   ########.fr       */
+/*   Updated: 2026/12/05 18:07:39 by hoannguy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,32 +75,93 @@ void send_package(t_config *config, t_packet *packet) {
     }
 }
 
-int receive_package(t_config *config) {
+static double time_diff_ms(struct timeval *start, struct timeval *end) {
+    return (end->tv_sec - start->tv_sec) * 1000.0
+        + (end->tv_usec - start->tv_usec) / 1000.0;
+}
+
+static int populate_stats(t_config *config, u_int8_t *buffer, t_stats *stats, ssize_t received) {
+    struct timeval      current;
+    struct timeval      sent;
+    t_ip                *ip;
+    ssize_t             ihl;
+    t_packet            *packet;
+
+    gettimeofday(&current, NULL);
+    ip = (t_ip *)buffer;
+    
+    // Check version
+    if (ip->version_ihl >> 4 != 4) {
+        return RECV_IGNORE;
+    }
+
+    // Check header size
+    ihl = (ip->version_ihl & 0x0F) * 4;
+    if (ihl < 20) {
+        return RECV_IGNORE;
+    }
+    if (received < ihl + ICMP_HDR_SIZE) {
+        return RECV_IGNORE;
+    }
+    
+    packet = (t_packet*)(buffer + ihl);
+    // Check packet type 0 for reply and is our program pid
+    if (packet->type != 0 || packet->id != config->pid) {
+        return RECV_IGNORE;
+    }
+
+    // Check checksum
+    if (build_checksum(packet, received - ihl)) {
+        return RECV_IGNORE;
+    }
+
+    stats->bytes = received - ihl;
+    if (!inet_ntop(AF_INET, &ip->src_addr, stats->ip, sizeof(stats->ip))) {
+        return RECV_IGNORE;
+    }
+    stats->sequence = ntohs(packet->sequence);
+    stats->ttl = ip->ttl;
+
+    stats->has_time = false;
+    if (config->payload_size >= sizeof(struct timeval)
+        && received - ihl - ICMP_HDR_SIZE >= (ssize_t)sizeof(struct timeval)) {
+        memcpy(&sent, packet->payload, sizeof(sent));
+        stats->time = time_diff_ms(&sent, &current);
+        stats->has_time = true;
+    }
+
+    return RECV_OK;
+}
+
+int receive_package(t_config *config, t_stats *stats) {
     ssize_t             received;
     u_int8_t            buffer[IP_MAXPACKET];
     struct sockaddr_in  src_addr;
     socklen_t           addr_len;
-    struct timeval      current;
-    struct timeval      old;
 
     addr_len = sizeof(src_addr);
 
-    received = recvfrom(
-        config->fd,
-        buffer,
-        sizeof(buffer),
-        0,
-        (struct sockaddr*)&src_addr,
-        &addr_len
-    );
-    if (received < 0) {
-        if (errno == EAGAIN || errno == EWOULDBLOCK || errno == EINTR) {
-            return RECV_NO_REPLY;
+    while (true) {
+        received = recvfrom(
+            config->fd,
+            buffer,
+            sizeof(buffer),
+            0,
+            (struct sockaddr*)&src_addr,
+            &addr_len
+        );
+        if (received < 0) {
+            if (errno == EAGAIN || errno == EWOULDBLOCK || errno == EINTR) {
+                return RECV_NO_REPLY;
+            }
+            fprintf(stderr, "ft_ping: receive packet: %s\n", strerror(errno));
+            return RECV_ERROR;
         }
-        fprintf(stderr, "ft_ping: receive packet: %s\n", strerror(errno));
-        return RECV_ERROR;
+        
+        if (populate_stats(config, buffer, stats, received) == RECV_OK) {
+            break;
+        }
     }
-    
-    gettimeofday(&current, NULL);
-    
+
+    return RECV_OK;
 }
