@@ -6,7 +6,7 @@
 /*   By: hoannguy <hoannguy@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 16:56:07 by hoannguy          #+#    #+#             */
-/*   Updated: 2026/12/05 18:07:39 by hoannguy         ###   ########.fr       */
+/*   Updated: 2026/12/07 13:42:01 by hoannguy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -151,6 +151,7 @@ int receive_package(t_config *config, t_stats *stats) {
             &addr_len
         );
         if (received < 0) {
+            // EINTR is returned when a signal arrived
             if (errno == EAGAIN || errno == EWOULDBLOCK || errno == EINTR) {
                 return RECV_NO_REPLY;
             }

@@ -4,7 +4,7 @@
 - (OK) Parse arg -> flags, value and ipv4 -> store in a config struct
 - (OK) Resolve DNS to IP with getaddrinfo()-> parse IP valid
 - (OK) Open RAW socket
-- Set up interval with SIGALRM and alarm()
+- (OK) Set up interval with SIGALRM and setitimer()
 - Set up Ctrl C SIG
 - Loop
     - (OK) Craft ICMP packet

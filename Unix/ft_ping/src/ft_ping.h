@@ -6,7 +6,7 @@
 /*   By: hoannguy <hoannguy@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:25:32 by hoannguy          #+#    #+#             */
-/*   Updated: 2026/12/05 18:11:56 by hoannguy         ###   ########.fr       */
+/*   Updated: 2026/12/07 13:42:42 by hoannguy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@
 #include <netinet/ip.h>
 #include <arpa/inet.h>
 #include <sys/time.h>
+#include <signal.h>
 #include <unistd.h>
 
 #define EXIT_USAGE 64
@@ -31,12 +32,16 @@
 
 #define TIMEOUT_S 2
 #define TIMEOUT_US 0
+#define INTERVAL_S 1
+#define INTERVAL_US 0
 
 #define ICMP_TYPE 8
 #define ICMP_SUBCODE 0
 #define PAYLOAD_SIZE 56
 #define PAYLOAD_MAX 65399
 #define PAYLOAD_FILL 42
+#define INTERVAL_MIN 0.2
+#define INTERVAL_MAX 2147483.0
 #define ICMP_HDR_SIZE 8
 
 #define RECV_OK 0
@@ -53,6 +58,7 @@ typedef struct s_config {
     int                 fd;
     u_int16_t           pid;
     size_t              payload_size;
+    struct timeval      interval;
 } t_config;
 
 typedef struct s_packet {
@@ -89,9 +95,13 @@ typedef struct  s_stats {
     double      time;
 } t_stats;
 
+extern volatile sig_atomic_t g_send;
+
 int         parse_arg(int ac, char **av, t_config *config);
 void        init_addrinfo(t_config *config);
 void        init_socket(t_config *config);
+void        init_signals(t_config *config);
+void        start_timer(t_config *config);
 void        send_package(t_config *config, t_packet *packet);
 int         receive_package(t_config *config, t_stats *stats);
 
