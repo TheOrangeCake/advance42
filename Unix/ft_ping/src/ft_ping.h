@@ -6,7 +6,7 @@
 /*   By: hoannguy <hoannguy@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:25:32 by hoannguy          #+#    #+#             */
-/*   Updated: 2026/12/07 13:42:42 by hoannguy         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:42:17 by hoannguy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,7 @@
 #include <sys/time.h>
 #include <signal.h>
 #include <unistd.h>
+#include <float.h>
 
 #define EXIT_USAGE 64
 #define KEY_USAGE 256
@@ -34,6 +35,10 @@
 #define TIMEOUT_US 0
 #define INTERVAL_S 1
 #define INTERVAL_US 0
+
+#define SIG_RECEIVE 0
+#define SIG_SEND 1
+#define SIG_INTERRUPT 2
 
 #define ICMP_TYPE 8
 #define ICMP_SUBCODE 0
@@ -83,7 +88,12 @@ typedef struct s_ip {
 } t_ip;
 
 typedef struct  s_tally {
-
+    size_t  packet_sent;
+    size_t  packet_received;
+    double  time_min;
+    double  time_max;
+    double  time_sum;
+    double  time_sum_dev;
 } t_tally;
 
 typedef struct  s_stats {
