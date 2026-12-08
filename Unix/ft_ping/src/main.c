@@ -6,7 +6,7 @@
 /*   By: hoannguy <hoannguy@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:25:21 by hoannguy          #+#    #+#             */
-/*   Updated: 2026/12/07 16:42:34 by hoannguy         ###   ########.fr       */
+/*   Updated: 2026/12/08 05:38:53 by hoannguy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,8 @@ static void init_tally(t_tally *tally) {
     tally->time_max = 0;
     tally->time_sum = 0;
     tally->time_sum_dev = 0;
+    tally->time_avg = 0;
+    tally->time_dev = 0;
 }
 
 int main(int ac, char** av) {
@@ -80,11 +82,20 @@ int main(int ac, char** av) {
         if (receive_package(&config, &stats) == RECV_OK) {    
             print_stats(&stats);
             tally.packet_received++;
+            if (stats.has_time) {
+                if (stats.time < tally.time_min) {
+                    tally.time_min = stats.time;
+                }
+                if (stats.time > tally.time_max) {
+                    tally.time_max = stats.time;
+                }
+                tally.time_sum += stats.time;
+            }
         }
     }
 
-    // Print tally
-    printf("END SIG CALLED\n");
+    calculate_tally(&tally);
+    print_tally(&config, &tally);
     cleanup(&config);
     return 0;
 }

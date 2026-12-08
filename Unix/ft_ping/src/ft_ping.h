@@ -6,7 +6,7 @@
 /*   By: hoannguy <hoannguy@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:25:32 by hoannguy          #+#    #+#             */
-/*   Updated: 2026/12/07 16:42:17 by hoannguy         ###   ########.fr       */
+/*   Updated: 2026/12/08 05:39:05 by hoannguy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,6 +94,8 @@ typedef struct  s_tally {
     double  time_max;
     double  time_sum;
     double  time_sum_dev;
+    double  time_avg;
+    double  time_dev;
 } t_tally;
 
 typedef struct  s_stats {
@@ -114,6 +116,7 @@ void        init_signals(t_config *config);
 void        start_timer(t_config *config);
 void        send_package(t_config *config, t_packet *packet);
 int         receive_package(t_config *config, t_stats *stats);
+void        calculate_tally(t_tally *tally);
 
 t_packet    *build_packet(t_config *config, size_t sequence);
 u_int16_t   build_checksum(void *packet, size_t len);
@@ -121,6 +124,7 @@ u_int16_t   build_checksum(void *packet, size_t len);
 void        print_error_exit(t_config *config, char *message, int code);
 void        print_start(t_config *config);
 void        print_stats(t_stats *stats);
+void        print_tally(t_config *config, t_tally *tally);
 void        cleanup(t_config *config);
 
 #endif
