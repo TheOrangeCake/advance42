@@ -6,7 +6,7 @@
 /*   By: hoannguy <hoannguy@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 16:56:07 by hoannguy          #+#    #+#             */
-/*   Updated: 2026/12/08 05:42:24 by hoannguy         ###   ########.fr       */
+/*   Updated: 2026/12/11 04:23:16 by hoannguy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -168,6 +168,7 @@ int receive_package(t_config *config, t_stats *stats) {
 }
 
 void calculate_tally(t_tally *tally) {
+    tally->packet_lost = (tally->packet_sent - tally->packet_received) * 100 / tally->packet_sent;
     if (!tally->time_sum) {
         return;
     }

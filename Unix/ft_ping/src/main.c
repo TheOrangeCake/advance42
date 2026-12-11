@@ -6,7 +6,7 @@
 /*   By: hoannguy <hoannguy@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:25:21 by hoannguy          #+#    #+#             */
-/*   Updated: 2026/12/08 05:38:53 by hoannguy         ###   ########.fr       */
+/*   Updated: 2026/12/11 04:22:40 by hoannguy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,7 @@ static void init_config(t_config *config) {
 static void init_tally(t_tally *tally) {
     tally->packet_sent = 0;
     tally->packet_received = 0;
+    tally->packet_lost = 0;
     tally->time_min = DBL_MAX;
     tally->time_max = 0;
     tally->time_sum = 0;

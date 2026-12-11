@@ -6,7 +6,7 @@
 /*   By: hoannguy <hoannguy@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:25:32 by hoannguy          #+#    #+#             */
-/*   Updated: 2026/12/08 05:39:05 by hoannguy         ###   ########.fr       */
+/*   Updated: 2026/12/11 04:22:23 by hoannguy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,6 +90,7 @@ typedef struct s_ip {
 typedef struct  s_tally {
     size_t  packet_sent;
     size_t  packet_received;
+    int     packet_lost;
     double  time_min;
     double  time_max;
     double  time_sum;
