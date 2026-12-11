@@ -6,7 +6,7 @@
 /*   By: hoannguy <hoannguy@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:25:32 by hoannguy          #+#    #+#             */
-/*   Updated: 2026/12/11 04:22:23 by hoannguy         ###   ########.fr       */
+/*   Updated: 2026/12/11 05:23:53 by hoannguy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@
 #include <signal.h>
 #include <unistd.h>
 #include <float.h>
+#include <math.h>
 
 #define EXIT_USAGE 64
 #define KEY_USAGE 256
@@ -117,6 +118,7 @@ void        init_signals(t_config *config);
 void        start_timer(t_config *config);
 void        send_package(t_config *config, t_packet *packet);
 int         receive_package(t_config *config, t_stats *stats);
+void        update_tally(t_tally *tally, t_stats *stats);
 void        calculate_tally(t_tally *tally);
 
 t_packet    *build_packet(t_config *config, size_t sequence);

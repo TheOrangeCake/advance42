@@ -6,7 +6,7 @@
 /*   By: hoannguy <hoannguy@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 16:25:21 by hoannguy          #+#    #+#             */
-/*   Updated: 2026/12/11 04:22:40 by hoannguy         ###   ########.fr       */
+/*   Updated: 2026/12/11 05:32:50 by hoannguy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,21 +82,15 @@ int main(int ac, char** av) {
 
         if (receive_package(&config, &stats) == RECV_OK) {    
             print_stats(&stats);
-            tally.packet_received++;
-            if (stats.has_time) {
-                if (stats.time < tally.time_min) {
-                    tally.time_min = stats.time;
-                }
-                if (stats.time > tally.time_max) {
-                    tally.time_max = stats.time;
-                }
-                tally.time_sum += stats.time;
-            }
+            update_tally(&tally, &stats);
         }
     }
 
     calculate_tally(&tally);
     print_tally(&config, &tally);
     cleanup(&config);
+    if (!tally.packet_received) {
+        return 1;
+    }
     return 0;
 }

@@ -7,6 +7,7 @@ SOURCE = $(DIR)main.c		\
 		 $(DIR)network.c	\
 		 $(DIR)packet.c		\
 		 $(DIR)signal.c		\
+		 $(DIR)tally.c		\
 		 $(DIR)printer.c	\
 		 $(DIR)utils.c
 
@@ -24,7 +25,7 @@ $(OBJ_DIR)/%.o: $(DIR)%.c
 	@$(GCC) $(FLAGS) -c $< -o $@
 
 $(NAME): $(OBJECTS) | $(OBJ_DIR)
-	@$(GCC) $(FLAGS) $(OBJECTS) -o $(NAME)
+	@$(GCC) $(FLAGS) $(OBJECTS) -o $(NAME) -lm
 	@echo "Built $(NAME)"
 
 clean:

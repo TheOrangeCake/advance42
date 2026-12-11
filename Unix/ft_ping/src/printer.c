@@ -6,7 +6,7 @@
 /*   By: hoannguy <hoannguy@student.42lausanne.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 11:43:45 by hoannguy          #+#    #+#             */
-/*   Updated: 2026/12/11 04:25:09 by hoannguy         ###   ########.fr       */
+/*   Updated: 2026/12/11 04:47:11 by hoannguy         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,12 @@ void print_tally(t_config *config, t_tally *tally) {
         tally->packet_lost
     );
     if (tally->time_sum) {
-        printf("round-trip min/avg/max/stddev = %lf/%lf/%lf\n", tally->time_min, tally->time_avg, tally->time_max);
+        printf(
+            "round-trip min/avg/max/stddev = %.3lf/%.3lf/%.3lf/%.3lf ms\n",
+            tally->time_min,
+            tally->time_avg,
+            tally->time_max,
+            tally->time_dev
+        );
     }
 }
